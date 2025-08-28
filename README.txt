@@ -35,7 +35,7 @@ Players flip cards to reveal emojis and try to match all pairs.
    - If it matches the first card, both cards remain face-up (matched).
    - If it does not match, both cards flip back after a short delay.
 3. Continue flipping and matching cards until all pairs are found.
-4. When all pairs are matched, a **"You Won!"** message will appear.
+4. When all pairs are matched, a **"You Won the Game!"** message will appear.
 5. Click the **Reset Game** button anytime to shuffle and start a new game.
 
 ------------------------------------------------------------------------------------------------------
@@ -52,7 +52,7 @@ Players flip cards to reveal emojis and try to match all pairs.
 
 - **HTML5** for structure.
 - **CSS3** for layout and card flip animations.
-- **Vanilla JavaScript** for shuffle logic, game logic, and DOM manipulation.
+- **JavaScript** for shuffle logic, game logic, and DOM manipulation.
 
 ------------------------------------------------------------------------------------------------------
 
@@ -61,4 +61,5 @@ Players flip cards to reveal emojis and try to match all pairs.
 This project is open-source and free to use for educational and personal projects.
 
 ------------------------------------------------------------------------------------------------------
+
 
