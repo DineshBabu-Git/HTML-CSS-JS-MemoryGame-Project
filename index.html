@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML & CSS & JS Memory Game Task</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Open Sans", Verdana, Helvetica, sans-serif;
+        }
+
+        html,
+        body {
+            height: 100%;
+            background: #F7F8FC;
+            overflow-x: hidden;
+        }
+
+        .container {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            background: linear-gradient(90deg, rgba(179, 224, 242, 1) 0%, rgba(185, 237, 207, 1) 50%, rgba(247, 239, 166, 1) 100%);
+        }
+
+        .header_section {
+            max-width: 1920px;
+            margin: 0 auto;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            height: 100px;
+        }
+
+        .game_title {
+            padding: 16px;
+            font-size: 2.5em;
+            text-transform: uppercase;
+            background: -webkit-linear-gradient(90deg, #1CB5E0 0%, #000851 80%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .reset_button {
+            padding: 12px 18px;
+            border-radius: 6px;
+            border: 1px solid #00a;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1.2em;
+            border: 1px solid #00F;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #e3ffe7 0%, #d9e7ff 100%);
+            transition: all 0.2s ease;
+        }
+
+        .reset_button:hover {
+            transition: all 0.2s ease;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .gamebox_section {
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1em;
+            background: linear-gradient(90deg, #e3ffe7 0%, #d9e7ff 100%);
+            flex: 1;
+        }
+
+        .gamebox {
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(6, 100px);
+            grid-auto-rows: 100px;
+            gap: 8px;
+            perspective: 1200px;
+        }
+
+        .gameboxItem {
+            width: 100px;
+            height: 100px;
+            user-select: none;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(.2, .9, .3, 1);
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card.matched {
+            cursor: default;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 3rem;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+        }
+
+        .card-front {
+            background: linear-gradient(180deg, #fff3fc, rgb(210, 228, 253));
+            color: #333;
+        }
+
+        .card-back {
+            background: linear-gradient(180deg, #b3e0f2, #d9e7ff);
+            transform: rotateY(180deg);
+        }
+
+        .card.matched .card-back {
+            background: linear-gradient(90deg, #dfffe8, #d9e7ff);
+            border: 1px solid #F00;
+            opacity: 1;
+        }
+
+        .gameinfo {
+            margin: 0 auto;
+            text-align: center;
+            color: #555;
+            font-size: 1em;
+            font-weight: bold;
+            padding: 1em;
+        }
+
+        .footer {
+            width: 100%;
+            margin: 0 auto;
+            background: linear-gradient(90deg, #e3ffe7 0%, #d9e7ff 100%);
+        }
+
+        .footer_section {
+            margin: 0 auto;
+            bottom: 0;
+            min-height: 300px;
+            overflow: hidden;
+            width: 100%;
+            min-width: 980px;
+            height: 100%;
+            background-repeat: repeat-x;
+            background-position: center center;
+            background-size: auto 100%;
+            background-image: url('footer-bg.png');
+        }
+
+        @media (max-width:640px) {
+
+            .game_title {
+                font-size: 1.6em;
+                letter-spacing: normal;
+            }
+
+            .reset_button {
+                transform: scale(0.8);
+            }
+
+            .gamebox {
+                margin: 0 auto;
+                transform: scale(0.8);
+                grid-template-columns: repeat(6, 90px);
+                grid-auto-rows: 90px;
+                gap: 10px;
+            }
+
+            .card-face {
+                font-size: 2rem;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <div class="header_section">
+                <h1 class="game_title">Memory Game</h1>
+                <div class="button_section">
+                    <button class="reset_button" id="resetBtn">Reset Game</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="gamebox_section">
+            <div>
+                <div class="gameinfo">Click Cards to Reveal. Match All Pairs to Win.</div>
+                <div class="gamebox" id="gamebox"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        (function () {
+            const emojis = ["❤", "❤", "😎", "😎", "👍", "👍", "👏", "👏", "✨", "✨", "👌", "👌", "🎁", "🎁", "🌹", "🌹", "🎉", "🎉", "🤡", "🤡", "🦄", "🦄", "🎈", "🎈", "🎃", "🎃", "🍰", "🍰", "🌸", "🌸"];
+
+            const gamebox = document.getElementById('gamebox');
+            const resetBtn = document.getElementById('resetBtn');
+
+            let firstCard = null;
+            let secondCard = null;
+            let lockBoard = false;
+            let matchedCount = 0;
+
+            function shuffleArray(arr) {
+                const a = arr.slice();
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
+
+            function createBoard() {
+
+                gamebox.innerHTML = '';
+                [firstCard, secondCard] = [null, null];
+                lockBoard = false;
+                matchedCount = 0;
+
+                const shuffled = shuffleArray(emojis);
+
+                shuffled.forEach(emoji => {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'gameboxItem';
+
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.dataset.emoji = emoji;
+
+                    const front = document.createElement('div');
+                    front.className = 'card-face card-front';
+                    front.textContent = '?';
+
+                    const back = document.createElement('div');
+                    back.className = 'card-face card-back';
+                    back.textContent = emoji;
+
+                    card.appendChild(front);
+                    card.appendChild(back);
+                    wrapper.appendChild(card);
+                    gamebox.appendChild(wrapper);
+
+                    wrapper.addEventListener('click', () => {
+                        if (lockBoard) return;
+
+                        if (card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+                        card.classList.add('flipped');
+
+                        if (!firstCard) {
+                            firstCard = card;
+                            return;
+                        }
+                        secondCard = card;
+                        lockBoard = true;
+                        checkMatch();
+                    });
+                });
+            }
+
+            function checkMatch() {
+
+                if (!firstCard || !secondCard) return;
+                const a = firstCard.dataset.emoji;
+                const b = secondCard.dataset.emoji;
+
+                if (a === b) {
+                    firstCard.classList.add('matched');
+                    secondCard.classList.add('matched');
+                    matchedCount += 2;
+                    resetSelection();
+
+                    if (matchedCount === emojis.length) {
+                        setTimeout(() => {
+                            alert('🎉 You Won the Game!');
+                        }, 300);
+                    }
+                }
+                else {
+                    setTimeout(() => {
+                        firstCard.classList.remove('flipped');
+                        secondCard.classList.remove('flipped');
+                        resetSelection();
+                    }, 1000);
+                }
+            }
+
+            function resetSelection() {
+                [firstCard, secondCard] = [null, null];
+                lockBoard = false;
+            }
+
+            resetBtn.addEventListener('click', () => {
+                createBoard();
+            });
+            createBoard();
+        })();
+
+    </script>
+
+    <footer class="footer">
+        <div class="footer_section">
+        </div>
+    </footer>
+
+</body>
+
+</html>
