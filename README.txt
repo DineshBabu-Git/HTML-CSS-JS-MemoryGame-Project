@@ -3,7 +3,7 @@
 
 # Memory Game (HTML, CSS & JavaScript)
 
-A simple card-matching memory game built with vanilla HTML, CSS, and JavaScript.  
+A simple card-matching memory game built with HTML, CSS, and JavaScript.  
 Players flip cards to reveal emojis and try to match all pairs.
 
 ------------------------------------------------------------------------------------------------------
@@ -61,3 +61,4 @@ Players flip cards to reveal emojis and try to match all pairs.
 This project is open-source and free to use for educational and personal projects.
 
 ------------------------------------------------------------------------------------------------------
+
